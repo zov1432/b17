@@ -580,6 +580,17 @@ const TikTokScrollView = ({ polls, onVote, onLike, onShare, onComment, onSave, o
   const [activeIndex, setActiveIndex] = useState(0);
   const [isScrolling, setIsScrolling] = useState(false);
 
+  // Función para navegar a un índice específico
+  const handleIndexClick = useCallback((index) => {
+    const container = containerRef.current;
+    if (!container || index < 0 || index >= polls.length) return;
+    
+    container.scrollTo({
+      top: index * container.clientHeight,
+      behavior: 'smooth'
+    });
+  }, [polls.length]);
+
   // Enhanced scroll handling with better throttling and snap detection
   const handleScroll = useCallback(() => {
     if (isScrolling) return;
