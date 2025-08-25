@@ -7,7 +7,10 @@ const TikTokAudioPlayer = ({
   className = '', 
   autoplay = true, 
   showControls = true,
-  compact = false 
+  compact = false,
+  hideTitle = false,
+  customSize = '',
+  onPlayStatusChange = null
 }) => {
   const { 
     elementRef, 
@@ -17,6 +20,13 @@ const TikTokAudioPlayer = ({
     manualPlay, 
     hasUserInteracted 
   } = useAutoplay(music, autoplay);
+
+  // Notificar cambios de estado de reproducción
+  React.useEffect(() => {
+    if (onPlayStatusChange) {
+      onPlayStatusChange(isPlaying);
+    }
+  }, [isPlaying, onPlayStatusChange]);
 
   if (!music) return null;
 
