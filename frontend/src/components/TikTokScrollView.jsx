@@ -866,7 +866,7 @@ const TikTokScrollView = ({ polls, onVote, onLike, onShare, onComment, onSave, o
         ))}
       </div>
 
-      {/* Enhanced CSS for better scroll behavior and mobile support */}
+      {/* Enhanced CSS for ultra-smooth scroll behavior and mobile support */}
       <style jsx>{`
         .scrollbar-hide {
           -ms-overflow-style: none;
@@ -876,7 +876,7 @@ const TikTokScrollView = ({ polls, onVote, onLike, onShare, onComment, onSave, o
           display: none;
         }
         
-        /* Enhanced snap behavior */
+        /* Enhanced snap behavior with smoother transitions */
         .snap-y {
           scroll-snap-type: y mandatory;
         }
@@ -894,6 +894,15 @@ const TikTokScrollView = ({ polls, onVote, onLike, onShare, onComment, onSave, o
           .h-screen {
             height: 100dvh;
           }
+        }
+
+        /* Improve scroll performance and fluidity */
+        .scroll-container {
+          scroll-behavior: smooth;
+          -webkit-overflow-scrolling: touch;
+          overscroll-behavior-y: contain;
+          transform: translateZ(0);
+          will-change: scroll-position;
         }
 
         /* Prevent overscroll and improve touch behavior */
@@ -915,9 +924,19 @@ const TikTokScrollView = ({ polls, onVote, onLike, onShare, onComment, onSave, o
             height: 100vh;
             height: 100dvh;
           }
+          
+          /* Optimize scroll performance on mobile */
+          .scroll-container {
+            -webkit-transform: translate3d(0, 0, 0);
+            transform: translate3d(0, 0, 0);
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            -webkit-perspective: 1000;
+            perspective: 1000;
+          }
         }
 
-        /* Better touch interaction */
+        /* Better touch interaction with improved responsiveness */
         * {
           -webkit-tap-highlight-color: transparent;
           -webkit-touch-callout: none;
@@ -935,6 +954,13 @@ const TikTokScrollView = ({ polls, onVote, onLike, onShare, onComment, onSave, o
           -moz-user-select: auto;
           -ms-user-select: auto;
           user-select: auto;
+        }
+
+        /* Smooth scroll animations */
+        @media (prefers-reduced-motion: no-preference) {
+          .scroll-container {
+            scroll-behavior: smooth;
+          }
         }
       `}</style>
     </div>
