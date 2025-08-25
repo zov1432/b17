@@ -530,9 +530,9 @@ const TikTokPollCard = ({ poll, onVote, onLike, onShare, onComment, onSave, onCr
           {poll.music && (
             <div className="absolute right-4 bottom-4">
               <div className="relative">
-                {/* Solo la miniatura circular */}
+                {/* Solo la miniatura circular - más pequeña */}
                 <div className={`
-                  relative w-12 h-12 rounded-full overflow-hidden border-2 border-white/30 flex-shrink-0 cursor-pointer
+                  relative w-10 h-10 rounded-full overflow-hidden border-2 border-white/30 flex-shrink-0 cursor-pointer
                   ${isMusicPlaying ? 'animate-spin' : ''}
                   hover:scale-110 transition-transform duration-200
                 `}>
@@ -544,14 +544,14 @@ const TikTokPollCard = ({ poll, onVote, onLike, onShare, onComment, onSave, onCr
                     />
                   ) : (
                     <div className="w-full h-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
-                      <div className="text-white font-bold text-lg">♪</div>
+                      <div className="text-white font-bold text-sm">♪</div>
                     </div>
                   )}
                   
                   {/* Indicador de reproducción */}
                   {isMusicPlaying && (
-                    <div className="absolute -top-1 -right-1">
-                      <div className="w-3 h-3 bg-green-400 rounded-full border-2 border-white animate-pulse" />
+                    <div className="absolute -top-0.5 -right-0.5">
+                      <div className="w-2.5 h-2.5 bg-green-400 rounded-full border border-white animate-pulse" />
                     </div>
                   )}
                 </div>
