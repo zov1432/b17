@@ -11,7 +11,7 @@ def test_polls_with_music():
     
     print("🎵 Testing polls endpoint with music...")
     
-    base_url = "https://audio-setup-complete.preview.emergentagent.com/api"
+    base_url = "https://tiktok-ui-clone.preview.emergentagent.com/api"
     
     # First register and get token
     register_data = {
