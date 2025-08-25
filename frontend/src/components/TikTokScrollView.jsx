@@ -529,16 +529,85 @@ const TikTokPollCard = ({ poll, onVote, onLike, onShare, onComment, onSave, onCr
           {/* 5. Reproductor de Música (miniatura funcional) */}
           {poll.music && poll.music.url && (
             <div className="absolute right-4 bottom-4">
-              <TikTokAudioPlayer
-                music={poll.music}
-                autoplay={isActive}
-                compact={true}
-                showControls={true}
-                className="flex-shrink-0"
-                onPlayStatusChange={handleMusicToggle}
-                hideTitle={true}
-                customSize="w-10 h-10"
-              />
+              <div className="relative">
+                {/* Audio element oculto */}
+                <audio 
+                  ref={(audioElement) => {
+                    if (audioElement && poll.music.url) {
+                      audioElement.src = poll.music.url;
+                      audioElement.loop = true;
+                      audioElement.volume = 0.7;
+                      
+                      // Auto-reproducir cuando está activo
+                      if (isActive && !isMusicPlaying) {
+                        audioElement.play().then(() => {
+                          setIsMusicPlaying(true);
+                        }).catch((error) => {
+                          console.log('Autoplay prevented:', error);
+                        });
+                      } else if (!isActive && isMusicPlaying) {
+                        audioElement.pause();
+                        setIsMusicPlaying(false);
+                      }
+                      
+                      // Event listeners
+                      audioElement.onplay = () => setIsMusicPlaying(true);
+                      audioElement.onpause = () => setIsMusicPlaying(false);
+                    }
+                  }}
+                  preload="metadata"
+                />
+                
+                {/* Miniatura circular clickeable */}
+                <div 
+                  className={`
+                    relative w-10 h-10 rounded-full overflow-hidden border-2 border-white/30 flex-shrink-0 cursor-pointer
+                    ${isMusicPlaying ? 'animate-spin' : ''}
+                    hover:scale-110 transition-transform duration-200
+                  `}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    const audio = e.currentTarget.previousSibling;
+                    if (audio) {
+                      if (isMusicPlaying) {
+                        audio.pause();
+                      } else {
+                        audio.play().catch((error) => {
+                          console.log('Play failed:', error);
+                        });
+                      }
+                    }
+                  }}
+                >
+                  {poll.music.cover ? (
+                    <img 
+                      src={poll.music.cover} 
+                      alt="Música"
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <div className="w-full h-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
+                      <div className="text-white font-bold text-sm">♪</div>
+                    </div>
+                  )}
+                  
+                  {/* Play/Pause overlay */}
+                  <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
+                    {isMusicPlaying ? (
+                      <div className="w-3 h-3 bg-white rounded-sm"></div>
+                    ) : (
+                      <div className="w-0 h-0 border-l-[6px] border-l-white border-t-[4px] border-t-transparent border-b-[4px] border-b-transparent ml-0.5"></div>
+                    )}
+                  </div>
+                  
+                  {/* Indicador de reproducción */}
+                  {isMusicPlaying && (
+                    <div className="absolute -top-0.5 -right-0.5">
+                      <div className="w-2.5 h-2.5 bg-green-400 rounded-full border border-white animate-pulse" />
+                    </div>
+                  )}
+                </div>
+              </div>
             </div>
           )}
         </div>
