@@ -852,6 +852,14 @@ const TikTokScrollView = ({ polls, onVote, onLike, onShare, onComment, onSave, o
         ))}
       </div>
 
+      {/* TikTok Bottom Indicator - New design element */}
+      <TikTokBottomIndicator
+        totalItems={polls.length}
+        activeIndex={activeIndex}
+        onIndexClick={handleIndexClick}
+        maxVisible={5}
+      />
+
       {/* Enhanced CSS for better scroll behavior and mobile support */}
       <style jsx>{`
         .scrollbar-hide {
