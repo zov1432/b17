@@ -687,7 +687,7 @@ const TikTokScrollView = ({ polls, onVote, onLike, onShare, onComment, onSave, o
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [activeIndex, polls.length, onExitTikTok]);
 
-  // Enhanced touch/swipe support with better gesture detection
+  // Enhanced touch/swipe support with better gesture detection and smoother scrolling
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
@@ -707,8 +707,12 @@ const TikTokScrollView = ({ polls, onVote, onLike, onShare, onComment, onSave, o
     const handleTouchMove = (e) => {
       if (!isDragging) return;
       
-      // Prevent default scrolling behavior for better control
-      if (Math.abs(e.touches[0].clientY - startY) > 10) {
+      // Allow natural scrolling behavior for smoother experience
+      const currentY = e.touches[0].clientY;
+      const deltaY = startY - currentY;
+      
+      // Only prevent default for significant movements to maintain fluidity
+      if (Math.abs(deltaY) > 5) {
         e.preventDefault();
       }
     };
@@ -722,20 +726,20 @@ const TikTokScrollView = ({ polls, onVote, onLike, onShare, onComment, onSave, o
       const deltaY = startY - endY;
       const deltaTime = endTime - startTime;
 
-      // Enhanced swipe detection with velocity consideration
+      // Enhanced swipe detection with improved velocity calculation
       const velocity = Math.abs(deltaY) / deltaTime;
-      const isQuickSwipe = deltaTime < 300 && velocity > 0.5;
-      const isLongSwipe = Math.abs(deltaY) > 100;
+      const isQuickSwipe = deltaTime < 200 && velocity > 0.3; // More sensitive
+      const isLongSwipe = Math.abs(deltaY) > 80; // Reduced threshold
 
       if (isQuickSwipe || isLongSwipe) {
         if (deltaY > 0 && activeIndex < polls.length - 1) {
-          // Swipe up - next
+          // Swipe up - next (smoother transition)
           container.scrollTo({
             top: (activeIndex + 1) * container.clientHeight,
             behavior: 'smooth'
           });
         } else if (deltaY < 0 && activeIndex > 0) {
-          // Swipe down - previous
+          // Swipe down - previous (smoother transition)
           container.scrollTo({
             top: (activeIndex - 1) * container.clientHeight,
             behavior: 'smooth'
@@ -744,7 +748,7 @@ const TikTokScrollView = ({ polls, onVote, onLike, onShare, onComment, onSave, o
       }
     };
 
-    // Enhanced event listeners with better options
+    // Enhanced event listeners with optimized options
     container.addEventListener('touchstart', handleTouchStart, { passive: false });
     container.addEventListener('touchmove', handleTouchMove, { passive: false });
     container.addEventListener('touchend', handleTouchEnd, { passive: true });
