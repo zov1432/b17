@@ -541,11 +541,11 @@ const TikTokPollCard = ({ poll, onVote, onLike, onShare, onComment, onSave, onCr
         </div>
       </div>
 
-      {/* Scroll hints - Enhanced for first card */}
+      {/* Scroll hints - Enhanced for first card - Adjusted for bottom indicator */}
       {index === 0 && (
-        <div className="absolute bottom-32 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-3 z-20"
+        <div className="absolute bottom-40 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-3 z-20"
              style={{ 
-               bottom: 'max(8rem, calc(8rem + env(safe-area-inset-bottom)))'
+               bottom: 'max(10rem, calc(10rem + env(safe-area-inset-bottom)))'
              }}>
           <div className="animate-bounce">
             <ChevronDown className="w-8 h-8 text-white/80" />
