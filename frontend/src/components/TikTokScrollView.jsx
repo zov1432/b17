@@ -600,7 +600,7 @@ const TikTokScrollView = ({ polls, onVote, onLike, onShare, onComment, onSave, o
   const [activeIndex, setActiveIndex] = useState(0);
   const [isScrolling, setIsScrolling] = useState(false);
 
-  // Enhanced scroll handling with better throttling and snap detection
+  // Enhanced scroll handling with better throttling and snap detection - Improved fluidity
   const handleScroll = useCallback(() => {
     if (isScrolling) return;
     
@@ -616,7 +616,7 @@ const TikTokScrollView = ({ polls, onVote, onLike, onShare, onComment, onSave, o
     }
   }, [activeIndex, polls.length, isScrolling]);
 
-  // Enhanced scroll listener with improved throttling
+  // Enhanced scroll listener with improved throttling for smoother experience
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
@@ -633,15 +633,16 @@ const TikTokScrollView = ({ polls, onVote, onLike, onShare, onComment, onSave, o
         cancelAnimationFrame(rafId);
       }
       
-      // Use RAF for smooth updates
+      // Use RAF for ultra-smooth updates
       rafId = requestAnimationFrame(() => {
         scrollTimeout = setTimeout(() => {
           setIsScrolling(false);
           handleScroll();
-        }, 50); // Reduced timeout for more responsive behavior
+        }, 20); // Reduced timeout for more responsive and fluid behavior
       });
     };
 
+    // Use passive listener for better performance
     container.addEventListener('scroll', throttledScroll, { passive: true });
     
     return () => {
