@@ -429,15 +429,40 @@ const TikTokPollCard = ({ poll, onVote, onLike, onShare, onComment, onSave, onCr
         })}
       </div>
 
-      {/* Right sidebar - TikTok style vertical actions */}
-      <div className="absolute right-4 bottom-24 z-30 flex flex-col items-center gap-4"
+      {/* Right sidebar for music player - TikTok style */}
+      {poll.music && (
+        <div className="absolute right-4 bottom-32 z-30 flex flex-col items-center gap-4"
+             style={{ 
+               paddingBottom: 'max(1rem, env(safe-area-inset-bottom))',
+               paddingRight: 'max(1rem, env(safe-area-inset-right))'
+             }}>
+          <TikTokAudioPlayer
+            music={poll.music}
+            autoplay={isActive}
+            compact={true}
+            showControls={true}
+            className="flex-shrink-0"
+          />
+        </div>
+      )}
+
+      {/* Bottom info and actions - Enhanced with safe area */}
+      <div className="absolute bottom-0 left-0 right-0 z-30 bg-gradient-to-t from-black/90 via-black/70 to-transparent px-4 pt-8"
            style={{ 
-             paddingBottom: 'max(1rem, env(safe-area-inset-bottom))',
+             paddingBottom: 'max(1.5rem, env(safe-area-inset-bottom))',
+             paddingLeft: 'max(1rem, env(safe-area-inset-left))',
              paddingRight: 'max(1rem, env(safe-area-inset-right))'
            }}>
-        
-        {/* Botón Me Gusta */}
-        <div className="flex flex-col items-center gap-1">
+        <div className="mb-4">
+          <p className="text-white/90 font-semibold text-base">
+            {formatNumber(poll.totalVotes)} votos
+          </p>
+        </div>
+
+        <div className="flex items-center justify-start gap-3 flex-1">
+          {/* Social buttons - Horizontal layout in correct order */}
+          
+          {/* 1. Me Gusta (Heart) */}
           <Button
             variant="ghost"
             size="sm"
@@ -446,22 +471,18 @@ const TikTokPollCard = ({ poll, onVote, onLike, onShare, onComment, onSave, onCr
               onLike(poll.id);
             }}
             className={cn(
-              "w-12 h-12 rounded-full flex items-center justify-center hover:scale-105 transition-all duration-200 bg-black/20 backdrop-blur-sm border border-white/10",
-              poll.userLiked 
-                ? "text-red-500 bg-red-500/20 border-red-500/30" 
-                : "text-white hover:text-red-400"
+              "flex items-center gap-1 hover:scale-105 transition-all duration-200 text-white hover:text-red-400 h-auto p-2 rounded-lg bg-black/20 backdrop-blur-sm",
+              poll.userLiked && "text-red-500 bg-red-500/20"
             )}
           >
             <Heart className={cn(
-              "w-6 h-6 transition-all duration-200",
+              "w-5 h-5 transition-all duration-200",
               poll.userLiked && "fill-current scale-110"
             )} />
+            <span className="font-medium text-sm">{formatNumber(poll.likes)}</span>
           </Button>
-          <span className="text-white text-xs font-medium">{formatNumber(poll.likes)}</span>
-        </div>
-        
-        {/* Botón Comentar */}
-        <div className="flex flex-col items-center gap-1">
+          
+          {/* 2. Comentar (MessageCircle) */}
           <Button
             variant="ghost"
             size="sm"
@@ -469,15 +490,13 @@ const TikTokPollCard = ({ poll, onVote, onLike, onShare, onComment, onSave, onCr
               e.stopPropagation();
               setShowCommentsModal(true);
             }}
-            className="w-12 h-12 rounded-full flex items-center justify-center text-white hover:text-blue-400 hover:scale-105 transition-all duration-200 bg-black/20 backdrop-blur-sm border border-white/10"
+            className="flex items-center gap-1 text-white hover:text-blue-400 hover:scale-105 transition-all duration-200 h-auto p-2 rounded-lg bg-black/20 backdrop-blur-sm"
           >
-            <MessageCircle className="w-6 h-6" />
+            <MessageCircle className="w-5 h-5" />
+            <span className="font-medium text-sm">{formatNumber(poll.comments)}</span>
           </Button>
-          <span className="text-white text-xs font-medium">{formatNumber(poll.comments)}</span>
-        </div>
 
-        {/* Botón Compartir */}
-        <div className="flex flex-col items-center gap-1">
+          {/* 3. Compartir (Share2) */}
           <Button
             variant="ghost"
             size="sm"
@@ -503,16 +522,14 @@ const TikTokPollCard = ({ poll, onVote, onLike, onShare, onComment, onSave, onCr
                 onShare && onShare(poll.id);
               }
             }}
-            className="w-12 h-12 rounded-full flex items-center justify-center text-white hover:text-green-400 hover:scale-105 transition-all duration-200 bg-black/20 backdrop-blur-sm border border-white/10"
+            className="flex items-center gap-1 text-white hover:text-green-400 hover:scale-105 transition-all duration-200 h-auto p-2 rounded-lg bg-black/20 backdrop-blur-sm"
           >
-            <Share2 className="w-6 h-6" />
+            <Share2 className="w-5 h-5" />
+            <span className="font-medium text-sm">{formatNumber(poll.shares)}</span>
           </Button>
-          <span className="text-white text-xs font-medium">{formatNumber(poll.shares)}</span>
-        </div>
 
-        {/* Botón Guardado */}
-        {onSave && (
-          <div className="flex flex-col items-center gap-1">
+          {/* 4. Guardado (Bookmark) */}
+          {onSave && (
             <Button
               variant="ghost"
               size="sm"
@@ -520,43 +537,11 @@ const TikTokPollCard = ({ poll, onVote, onLike, onShare, onComment, onSave, onCr
                 e.stopPropagation();
                 onSave(poll.id);
               }}
-              className="w-12 h-12 rounded-full flex items-center justify-center text-white hover:text-yellow-400 hover:scale-105 transition-all duration-200 bg-black/20 backdrop-blur-sm border border-white/10"
+              className="flex items-center justify-center text-white hover:text-yellow-400 hover:scale-105 transition-all duration-200 h-auto p-2 rounded-lg bg-black/20 backdrop-blur-sm"
             >
-              <Bookmark className="w-6 h-6" />
+              <Bookmark className="w-5 h-5" />
             </Button>
-            <span className="text-white text-xs font-medium">Guardar</span>
-          </div>
-        )}
-
-        {/* Reproductor de Música - El elemento rosa */}
-        {poll.music && (
-          <div className="mt-4 flex flex-col items-center gap-1">
-            <div className="relative">
-              <TikTokAudioPlayer
-                music={poll.music}
-                autoplay={isActive}
-                compact={true}
-                showControls={true}
-                className="flex-shrink-0"
-              />
-            </div>
-            <span className="text-white text-xs font-medium text-center max-w-[80px] truncate">
-              {poll.music?.artist || 'Sonido original'}
-            </span>
-          </div>
-        )}
-      </div>
-
-      {/* Bottom info - Simplified for cleaner look */}
-      <div className="absolute bottom-0 left-0 right-20 z-30 bg-gradient-to-t from-black/90 via-black/70 to-transparent px-4 pt-8"
-           style={{ 
-             paddingBottom: 'max(1.5rem, env(safe-area-inset-bottom))',
-             paddingLeft: 'max(1rem, env(safe-area-inset-left))'
-           }}>
-        <div className="mb-4">
-          <p className="text-white/90 font-semibold text-base">
-            {formatNumber(poll.totalVotes)} votos
-          </p>
+          )}
         </div>
       </div>
 
