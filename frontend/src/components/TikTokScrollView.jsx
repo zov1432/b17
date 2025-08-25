@@ -526,36 +526,19 @@ const TikTokPollCard = ({ poll, onVote, onLike, onShare, onComment, onSave, onCr
             </Button>
           )}
 
-          {/* 5. Reproductor de Música (solo miniatura) */}
-          {poll.music && (
+          {/* 5. Reproductor de Música (miniatura funcional) */}
+          {poll.music && poll.music.url && (
             <div className="absolute right-4 bottom-4">
-              <div className="relative">
-                {/* Solo la miniatura circular - más pequeña */}
-                <div className={`
-                  relative w-10 h-10 rounded-full overflow-hidden border-2 border-white/30 flex-shrink-0 cursor-pointer
-                  ${isMusicPlaying ? 'animate-spin' : ''}
-                  hover:scale-110 transition-transform duration-200
-                `}>
-                  {poll.music.cover ? (
-                    <img 
-                      src={poll.music.cover} 
-                      alt="Música"
-                      className="w-full h-full object-cover"
-                    />
-                  ) : (
-                    <div className="w-full h-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
-                      <div className="text-white font-bold text-sm">♪</div>
-                    </div>
-                  )}
-                  
-                  {/* Indicador de reproducción */}
-                  {isMusicPlaying && (
-                    <div className="absolute -top-0.5 -right-0.5">
-                      <div className="w-2.5 h-2.5 bg-green-400 rounded-full border border-white animate-pulse" />
-                    </div>
-                  )}
-                </div>
-              </div>
+              <TikTokAudioPlayer
+                music={poll.music}
+                autoplay={isActive}
+                compact={true}
+                showControls={true}
+                className="flex-shrink-0"
+                onPlayStatusChange={handleMusicToggle}
+                hideTitle={true}
+                customSize="w-10 h-10"
+              />
             </div>
           )}
         </div>
