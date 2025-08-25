@@ -833,10 +833,10 @@ const TikTokScrollView = ({ polls, onVote, onLike, onShare, onComment, onSave, o
         </Button>
       </div>
 
-      {/* Main scroll container - Perfect full screen with enhanced snap */}
+      {/* Main scroll container - Perfect full screen with ultra-smooth snap */}
       <div 
         ref={containerRef}
-        className="w-full h-full overflow-y-scroll overflow-x-hidden scrollbar-hide snap-y snap-mandatory"
+        className="w-full h-full overflow-y-scroll overflow-x-hidden scrollbar-hide snap-y snap-mandatory scroll-container"
         style={{
           height: '100vh',
           height: '100dvh',
