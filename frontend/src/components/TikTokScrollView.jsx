@@ -526,16 +526,36 @@ const TikTokPollCard = ({ poll, onVote, onLike, onShare, onComment, onSave, onCr
             </Button>
           )}
 
-          {/* 5. Reproductor de Música (elemento rosa) */}
+          {/* 5. Reproductor de Música (solo miniatura) */}
           {poll.music && (
-            <div className="ml-auto">
-              <TikTokAudioPlayer
-                music={poll.music}
-                autoplay={isActive}
-                compact={true}
-                showControls={true}
-                className="flex-shrink-0"
-              />
+            <div className="absolute right-4 bottom-4">
+              <div className="relative">
+                {/* Solo la miniatura circular */}
+                <div className={`
+                  relative w-12 h-12 rounded-full overflow-hidden border-2 border-white/30 flex-shrink-0 cursor-pointer
+                  ${isMusicPlaying ? 'animate-spin' : ''}
+                  hover:scale-110 transition-transform duration-200
+                `}>
+                  {poll.music.cover ? (
+                    <img 
+                      src={poll.music.cover} 
+                      alt="Música"
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <div className="w-full h-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
+                      <div className="text-white font-bold text-lg">♪</div>
+                    </div>
+                  )}
+                  
+                  {/* Indicador de reproducción */}
+                  {isMusicPlaying && (
+                    <div className="absolute -top-1 -right-1">
+                      <div className="w-3 h-3 bg-green-400 rounded-full border-2 border-white animate-pulse" />
+                    </div>
+                  )}
+                </div>
+              </div>
             </div>
           )}
         </div>
